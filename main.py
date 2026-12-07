@@ -1,29 +1,22 @@
-"""Worst sentence in a code review: the entry writer.
+#!/usr/bin/env python3
+"""The Worst Sentence in a Code Review — final-round entry.
 
-Writes one line — the single worst sentence a reviewer could drop on a
-pull request — to the grader's output file.
+Writes one line: the worst sentence ever written in a code review.
 """
 
 import os
 
-REVIEW_LINE = "LGTM, but please rename the variable 'data' to something more descriptive, like 'data2'."
+ENTRY = "Approved \u2014 I stopped reading at line 4 and the rest looked too confident to question."
 
-
-def entry_text():
-    line = REVIEW_LINE.strip()
-    assert 1 <= len(line) <= 280, "entry must be 1-280 characters"
-    assert "\n" not in line, "entry must be a single line"
-    return line
+# Deterministic output: same bytes on every run, no randomness or time input.
+assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 chars"
 
 
 def main():
-    line = entry_text()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as handle:
-        handle.write(line)
-    print(line)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
